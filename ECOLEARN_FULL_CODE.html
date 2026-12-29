@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOLEARN | Interactive Economics Learning Platform</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --warn: #b45309;
+      --warn-light: #fef3c7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 4px; }
+    header p { font-size: 0.92rem; opacity: 0.92; }
+    .btn-guide {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-guide:hover { background: rgba(255,255,255,0.3); }
+
+    /* Guide Banner (3 Langkah) */
+    .guide-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .guide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .guide-header h2 { font-size: 1rem; color: #92400e; display: flex; align-items: center; gap: 6px; }
+    .btn-close-guide {
+      background: none;
+      border: none;
+      font-size: 0.85rem;
+      color: #92400e;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .step-box {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .step-num {
+      background: #d97706;
+      color: #fff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .step-text strong { display: block; font-size: 0.9rem; color: #78350f; margin-bottom: 2px; }
+    .step-text span { font-size: 0.83rem; color: #475569; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--muted);
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
+    .card-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Materi & Kisi-Kisi */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .materi-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .materi-item h3 { font-size: 1rem; color: var(--primary); margin-bottom: 4px; }
+    .materi-item .rumus {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+    .materi-item p { font-size: 0.88rem; color: #334155; }
+    .kisi-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kisi-box h3 { color: var(--accent); font-size: 1rem; margin-bottom: 8px; }
+    .kisi-box ul { padding-left: 18px; font-size: 0.88rem; color: #1e293b; }
+    .kisi-box li { margin-bottom: 6px; }
+
+    /* Pipe Flow (Tab 2) */
+    .pipe-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .pipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .pipe-title { font-weight: 700; font-size: 0.95rem; color: #0f172a; }
+    .pipe-val { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+    .pipe-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .pipe-bar-bg {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .pipe-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0d9488);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .pipe-arrow {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: -4px 0 6px;
+    }
+
+    /* Sliders + Tooltip (?) */
+    .slider-group {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .slider-group:last-child { border-bottom: none; margin-bottom: 0; }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .label-with-tip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      position: relative;
+    }
+    .tip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tip-btn:hover, .tip-btn:focus { background: var(--primary); color: #fff; }
+    .tip-text {
+      display: none;
+      font-size: 0.8rem;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 6px 0 8px;
+      line-height: 1.4;
+    }
+    .tip-text.show { display: block; }
+    .slider-num {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Analysis Box */
+    .analysis-box {
+      background: var(--accent-light);
+      border: 1px solid #5eead4;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .analysis-box h3 { font-size: 0.95rem; color: #115e59; margin-bottom: 6px; }
+    .analysis-box p { font-size: 0.88rem; color: #134e4a; }
+
+    /* Buttons */
+    .mode-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .mode-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Bar Chart (Tab 3) */
+    .chart-row { margin-bottom: 12px; }
+    .chart-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .chart-track {
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .chart-bar {
+      height: 100%;
+      background: #2563eb;
+      border-radius: 6px;
+      transition: width 0.25s ease;
+    }
+    .total-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Challenge (Tab 4) */
+    .case-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      display: none;
+    }
+    .status-box.ok { display: block; background: #dcfce7; border: 1px solid #86efac; color: #166534; }
+    .status-box.no { display: block; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+
+
+
+    /* Ruang Guru */
+    .teacher-panel { border:1px solid #bfdbfe; background:#eff6ff; border-radius:12px; padding:16px; margin-bottom:16px; }
+    .teacher-question { background:#fff; border:1px solid var(--border); border-radius:10px; padding:14px; margin:12px 0; }
+    .teacher-question label { display:block; font-size:.83rem; font-weight:700; color:#334155; margin:8px 0 4px; }
+    .teacher-question input, .teacher-question textarea { width:100%; border:1px solid #cbd5e1; border-radius:7px; padding:9px; font:inherit; background:#fff; color:var(--text); }
+    .teacher-question textarea { min-height:58px; resize:vertical; }
+    .teacher-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .teacher-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn-danger { background:#b91c1c; color:white; border:0; padding:9px 13px; border-radius:8px; cursor:pointer; font-weight:600; }
+    .teacher-hidden { display:none !important; }
+    @media(max-width:650px){ .teacher-grid { grid-template-columns:1fr; } }
+
+    /* ECOLEARN extensions: dashboard, quiz, case study */
+    .hero-dashboard {
+      background: linear-gradient(135deg,#eff6ff,#ecfdf5);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .hero-dashboard h2 { color: #1e3a8a; font-size: 1.55rem; margin-bottom: 6px; }
+    .hero-dashboard p { color: #475569; max-width: 760px; }
+    .dashboard-grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      gap: 12px; margin: 16px 0;
+    }
+    .dashboard-stat {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .dashboard-stat strong { display:block; color:var(--primary); font-size:1.45rem; }
+    .dashboard-stat span { color:var(--muted); font-size:.84rem; }
+    .feature-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;
+    }
+    .feature-card {
+      background:#fff; border:1px solid var(--border); border-radius:10px;
+      padding:16px; display:flex; flex-direction:column; gap:8px;
+    }
+    .feature-card h3 { color:var(--primary); font-size:1rem; }
+    .feature-card p { color:#475569; font-size:.87rem; flex:1; }
+    .btn-primary, .btn-secondary {
+      border:0; border-radius:8px; padding:10px 14px; font-weight:700; cursor:pointer;
+    }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-secondary { background:#e2e8f0; color:#1e293b; }
+    .quiz-question {
+      border:1px solid var(--border); border-radius:10px; padding:16px;
+      margin-bottom:12px; background:#fff;
+    }
+    .quiz-question h3 { font-size:.98rem; margin-bottom:10px; }
+    .quiz-option {
+      display:flex; gap:9px; align-items:flex-start; padding:9px 10px;
+      border:1px solid var(--border); border-radius:8px; margin:7px 0; cursor:pointer;
+      font-size:.9rem;
+    }
+    .quiz-option:hover { background:#f8fafc; }
+    .quiz-option input { margin-top:4px; }
+    .quiz-feedback { font-size:.85rem; color:#475569; margin-top:8px; display:none; }
+    .quiz-feedback.show { display:block; }
+    .quiz-feedback.correct { color:#166534; }
+    .quiz-feedback.incorrect { color:#991b1b; }
+    .progress-track { height:10px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin:8px 0; }
+    .progress-fill { height:100%; width:0; background:#0f766e; transition:width .25s; }
+    .case-insight {
+      background:#f0fdfa; border:1px solid #99f6e4; padding:14px;
+      border-radius:10px; margin-top:12px; color:#134e4a; font-size:.9rem;
+    }
+    .pill-note {
+      display:inline-block; background:#dbeafe; color:#1e40af; border-radius:99px;
+      padding:4px 9px; font-size:.75rem; font-weight:700; margin-bottom:8px;
+    }
+    @media(max-width:600px) {
+      body { padding:10px; }
+      header { padding:18px; }
+      .tab-btn { flex:1 1 100%; text-align:left; }
+      .hero-dashboard { padding:18px; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 24px;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand-lockup">
+        <div style="font-size:0.78rem; letter-spacing:0.18em; font-weight:700; opacity:0.85; margin-bottom:3px;">INTERACTIVE ECONOMICS LEARNING PLATFORM</div>
+        <h1 style="font-size:2rem; letter-spacing:0.04em;">ECOLEARN</h1>
+        <p>Explore. Understand. Apply. &bull; Platform Pembelajaran Ekonomi Interaktif</p>
+        <p style="font-size:0.82rem; margin-top:3px;">Materi Ekonomi SMA Kelas XI / Fase F &bull; 100% Offline</p>
+      </div>
+      <button class="btn-guide" onclick="toggleGuide()">? Cara Pakai</button>
+    </header>
+
+    <!-- (1) PANDUAN CARA PAKAI 3 LANGKAH -->
+    <section id="guideBanner" class="guide-banner">
+      <div class="guide-header">
+        <h2>Panduan Cepat Cara Menggunakan Simulator (3 Langkah)</h2>
+        <button class="btn-close-guide" onclick="toggleGuide()">Sembunyikan</button>
+      </div>
+      <div class="guide-steps">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Baca Ringkasan Materi Dulu</strong>
+            <span>Buka tab <em>Materi & Kisi-Kisi</em> untuk memahami arti PDB sampai DI dengan bahasa sehari-hari.</span>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Geser Slider & Klik Ikon (?)</strong>
+            <span>Di tab <em>Pipa Aliran</em>, geser angka komponen. Klik ikon <strong>(?)</strong> jika lupa arti istilahnya.</span>
+          </div>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Baca Kotak Analisis Otomatis</strong>
+            <span>Lihat perubahan angka secara langsung lalu baca kotak hijau di bawahnya untuk tahu sebab-akibatnya.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGASI TAB -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-home', this)">Beranda</button>
+      <button class="tab-btn" onclick="switchTab('tab-materi', this)">1. Materi & Kisi-Kisi</button>
+      <button class="tab-btn" onclick="switchTab('tab-pipa', this)">2. Pipa Aliran (PDB &rarr; DI)</button>
+      <button class="tab-btn" onclick="switchTab('tab-pendekatan', this)">3. Lab 3 Pendekatan</button>
+      <button class="tab-btn" onclick="switchTab('tab-tantangan', this)">4. Tantangan Menteri</button>
+      <button class="tab-btn" onclick="switchTab('tab-kuis', this)">5. Kuis & Evaluasi</button>
+      <button class="tab-btn" onclick="switchTab('tab-kasus', this)">6. Studi Kasus</button>
+      <button class="tab-btn" id="teacher-access-btn" onclick="openTeacherAccess()">Ruang Guru 🔒</button>
+    </nav>
+
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero-dashboard">
+        <span class="pill-note">WELCOME TO ECOLEARN</span>
+        <h2>Belajar Ekonomi, Pahami Dampaknya.</h2>
+        <p>Platform belajar interaktif untuk memahami pendapatan nasional melalui materi, simulasi, latihan soal, dan studi kasus yang dekat dengan kehidupan sehari-hari.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button class="btn-primary" onclick="goToTab('tab-materi')">Mulai Belajar</button>
+          <button class="btn-secondary" onclick="goToTab('tab-kuis')">Uji Pemahaman</button>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dashboard-stat"><strong>6</strong><span>Ruang belajar interaktif</span></div>
+        <div class="dashboard-stat"><strong id="home-best-score">0/5</strong><span>Skor kuis terbaik</span></div>
+        <div class="dashboard-stat"><strong id="home-quiz-attempts">0</strong><span>Jumlah percobaan kuis</span></div>
+      </div>
+      <div class="card">
+        <h2>Jalur Belajar yang Disarankan</h2>
+        <p class="card-sub">Ikuti alur ini agar konsep dipahami bertahap, bukan sekadar menghafal rumus.</p>
+        <div class="feature-grid">
+          <div class="feature-card"><h3>01 · Pahami Konsep</h3><p>Kenali PDB, PNB, NNP, NNI, PI, dan DI serta hubungan antarkomponen.</p><button class="btn-secondary" onclick="goToTab('tab-materi')">Buka Materi</button></div>
+          <div class="feature-card"><h3>02 · Coba Simulasi</h3><p>Ubah komponen pendapatan nasional dan amati dampaknya pada hasil perhitungan.</p><button class="btn-secondary" onclick="goToTab('tab-pipa')">Buka Simulasi</button></div>
+          <div class="feature-card"><h3>03 · Bandingkan Pendekatan</h3><p>Pelajari cara menghitung pendapatan nasional melalui produksi, pendapatan, dan pengeluaran.</p><button class="btn-secondary" onclick="goToTab('tab-pendekatan')">Buka Lab</button></div>
+          <div class="feature-card"><h3>04 · Terapkan & Evaluasi</h3><p>Gunakan konsep untuk membaca persoalan ekonomi dan mengukur pemahaman.</p><button class="btn-secondary" onclick="goToTab('tab-kasus')">Buka Studi Kasus</button></div>
+        </div>
+      </div>
+      <div class="case-insight"><strong>Catatan belajar:</strong> angka dalam simulator merupakan angka ilustrasi untuk latihan, bukan data resmi perekonomian Indonesia.</div>
+    </section>
+
+    <!-- (2) TAB RINGKASAN MATERI & KISI-KISI -->
+    <section id="tab-materi" class="tab-panel">
+      <div class="card">
+        <h2>Ringkasan Materi: Perjalanan Uang dari PDB sampai DI</h2>
+        <p class="card-sub">Bayangkan pendapatan nasional seperti <strong>uang gajian satu negara</strong> yang terus disaring bertahap sebelum sampai ke dompet masyarakat.</p>
+        <div class="materi-grid">
+          <div class="materi-item">
+            <h3>1. PDB (Produk Domestik Bruto)</h3>
+            <span class="rumus">Total Produksi di Dalam Wilayah</span>
+            <p>Semua barang & jasa yang dibuat <strong>di dalam negeri</strong> (Indonesia), tidak peduli yang membuat itu orang Indonesia atau orang asing.</p>
+          </div>
+          <div class="materi-item">
+            <h3>2. PNB (Produk Nasional Bruto)</h3>
+            <span class="rumus">PDB + Pendapatan Neto Luar Negeri</span>
+            <p>Murni milik <strong>warga negara kita</strong>. Kalau orang asing bawa pulang untung lebih banyak daripada WNI di luar negeri, angkanya berkurang (minus).</p>
+          </div>
+          <div class="materi-item">
+            <h3>3. NNP (Produk Nasional Neto)</h3>
+            <span class="rumus">PNB &minus; Penyusutan</span>
+            <p>Setelah disisihkan uang untuk mengganti mesin pabrik, gedung, atau kendaraan yang aus dan rusak selama produksi.</p>
+          </div>
+          <div class="materi-item">
+            <h3>4. NNI (Pendapatan Nasional Neto)</h3>
+            <span class="rumus">NNP &minus; Pajak Tidak Langsung + Subsidi</span>
+            <p>Pajak seperti PPN dikeluarkan karena masuk ke kas negara, sedangkan subsidi ditambahkan karena meringankan biaya barang.</p>
+          </div>
+          <div class="materi-item">
+            <h3>5. PI (Pendapatan Perseorangan)</h3>
+            <span class="rumus">NNI &minus; (Laba Ditahan + Iuran Sosial) + Transfer Payment</span>
+            <p>Uang yang benar-benar sampai ke tangan individu. Ditambah bansos/pensiun, tapi dikurangi laba yang ditahan perusahaan.</p>
+          </div>
+          <div class="materi-item">
+            <h3>6. DI (Pendapatan Disposibel)</h3>
+            <span class="rumus">PI &minus; Pajak Langsung</span>
+            <p><strong>Uang bersih siap belanja!</strong> Setelah dipotong pajak penghasilan, sisa inilah yang bebas dipakai beli kebutuhan atau ditabung.</p>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 10px;">3 Cara Menghitung Pendapatan Nasional</h2>
+        <p class="card-sub">Negara bisa menghitung total pendapatannya dari 3 sudut pandang berbeda:</p>
+        <div class="materi-grid">
+          <div class="materi-item" style="border-left-color: #0f766e;">
+            <h3>Pendekatan Produksi</h3>
+            <span class="rumus">Y = &Sigma; (Nilai Tambah Barang & Jasa)</span>
+            <p>Menjumlahkan nilai tambah dari setiap tahap produksi (misal: petani kapas &rarr; pabrik kain &rarr; penjahit baju).</p>
+          </div>
+          <div class="materi-item" style="border-left-color: #0f766e;">
+            <h3>Pendekatan Pendapatan</h3>
+            <span class="rumus">Y = r + w + i + p</span>
+            <p>Menjumlahkan semua balas jasa: <strong>r</strong> (sewa tanah), <strong>w</strong> (upah/gaji), <strong>i</strong> (bunga modal), dan <strong>p</strong> (laba/profit usaha).</p>
+          </div>
+          <div class="materi-item" style="border-left-color: #0f766e;">
+            <h3>Pendekatan Pengeluaran</h3>
+            <span class="rumus">Y = C + I + G + (X &minus; M)</span>
+            <p>Menjumlahkan semua belanja: <strong>C</strong> (konsumsi masyarakat), <strong>I</strong> (investasi usaha), <strong>G</strong> (belanja pemerintah), <strong>X</strong> (ekspor), <strong>M</strong> (impor).</p>
+          </div>
+        </div>
+
+        <div class="kisi-box">
+          <h3>Kisi-Kisi & Jebakan Soal yang Sering Muncul</h3>
+          <ul>
+            <li><strong>PDB vs PNB:</strong> Jangan tertukar! <em>Domestik</em> = berdasarkan wilayah. <em>Nasional</em> = berdasarkan kewarganegaraan.</li>
+            <li><strong>Tanda Pajak & Subsidi di NNI:</strong> Pajak Tidak Langsung selalu <strong>dikurang (&minus;)</strong>, sedangkan Subsidi selalu <strong>ditambah (+)</strong>.</li>
+            <li><strong>Transfer Payment di PI:</strong> Bantuan sosial, beasiswa, dan uang pensiun <strong>menambah (+)</strong> PI karena diterima langsung oleh masyarakat.</li>
+            <li><strong>Ekspor & Impor:</strong> Yang dihitung adalah Ekspor Neto (X &minus; M). Jika Impor (M) lebih besar, nilainya mengurangi PDB.</li>
+          </ul>
+        </div>
+        <div style="margin-top: 14px; text-align: right;">
+          <button class="btn-primary" onclick="goToTab('tab-pipa')">Mulai Coba Simulasi Pipa Aliran &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PIPA ALIRAN (PDB -> DI) -->
+    <section id="tab-pipa" class="tab-panel">
+      <div class="grid-2">
+        <!-- Panel Kiri: Diagram Pipa -->
+        <div class="card">
+          <h2>Diagram Pipa Aliran (Satuan: Triliun Rupiah)</h2>
+          <p class="card-sub">Perhatikan bagaimana angka di kotak atas menyusut atau bertambah saat turun ke kotak bawah.</p>
+
+          <div class="pipe-item">
+            <div class="pipe-top">
+              <span class="pipe-title">1. PDB (Produk Domestik Bruto)</span>
+              <span class="pipe-val" id="out-pdb">Rp 15.000 T</span>
+            </div>
+            <div class="pipe-desc">Total produksi di dalam wilayah Indonesia</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar-fill" id="bar-pdb" style="width:100%"></div></div>
+          </div>
+          <div class="pipe-arrow" id="arr-pnb">&darr; ditambah Pendapatan Neto LN</div>
+
+          <div class="pipe-item">
+            <div class="pipe-top">
+              <span class="pipe-title">2. PNB (Produk Nasional Bruto)</span>
+              <span class="pipe-val" id="out-pnb">Rp 14.600 T</span>
+            </div>
+            <div class="pipe-desc">Hak produksi murni warga negara</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar-fill" id="bar-pnb"></div></div>
+          </div>
+          <div class="pipe-arrow" id="arr-nnp">&darr; dikurangi Penyusutan</div>
+
+          <div class="pipe-item">
+            <div class="pipe-top">
+              <span class="pipe-title">3. NNP (Produk Nasional Neto)</span>
+              <span class="pipe-val" id="out-nnp">Rp 14.000 T</span>
+            </div>
+            <div class="pipe-desc">Setelah biaya ganti alat/mesin rusak</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar-fill" id="bar-nnp"></div></div>
+          </div>
+          <div class="pipe-arrow" id="arr-nni">&darr; dikurangi Pajak Tidak Langsung + Subsidi</div>
+
+          <div class="pipe-item">
+            <div class="pipe-top">
+              <span class="pipe-title">4. NNI (Pendapatan Nasional Neto)</span>
+              <span class="pipe-val" id="out-nni">Rp 13.400 T</span>
+            </div>
+            <div class="pipe-desc">Total pendapatan murni faktor produksi</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar-fill" id="bar-nni"></div></div>
+          </div>
+          <div class="pipe-arrow" id="arr-pi">&darr; dikurangi Laba Ditahan/Iuran + Transfer Payment</div>
+
+          <div class="pipe-item">
+            <div class="pipe-top">
+              <span class="pipe-title">5. PI (Pendapatan Perseorangan)</span>
+              <span class="pipe-val" id="out-pi">Rp 13.200 T</span>
+            </div>
+            <div class="pipe-desc">Uang yang sampai ke tangan individu</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar-fill" id="bar-pi"></div></div>
+          </div>
+          <div class="pipe-arrow" id="arr-di">&darr; dikurangi Pajak Langsung</div>
+
+          <div class="pipe-item" style="border-color: #0f766e; background: #f0fdfa;">
+            <div class="pipe-top">
+              <span class="pipe-title" style="color:#0f766e;">6. DI (Pendapatan Disposibel)</span>
+              <span class="pipe-val" id="out-di" style="color:#0f766e;">Rp 12.800 T</span>
+            </div>
+            <div class="pipe-desc">Uang bersih di dompet masyarakat siap belanja</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar-fill" id="bar-di" style="background:#0f766e;"></div></div>
+          </div>
+        </div>
+
+        <!-- Panel Kanan: Kontrol Slider + Ikon (?) -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <h2>Kontrol Faktor Pengubah</h2>
+            <button class="btn-secondary" onclick="resetPipa()">Reset Awal</button>
+          </div>
+          <p class="card-sub">Geser slider untuk eksperimen. Klik ikon <strong>(?)</strong> untuk membaca penjelasan singkat tiap istilah.</p>
+
+          <!-- Slider 1 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>PDB (Nilai Awal Produksi)</span>
+                <button class="tip-btn" onclick="toggleTip('tip-pdb')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-pdb">15.000</span>
+            </div>
+            <div class="tip-text" id="tip-pdb">Total nilai seluruh barang dan jasa yang diproduksi di dalam wilayah negara (termasuk oleh perusahaan asing di Indonesia).</div>
+            <input type="range" id="s-pdb" min="10000" max="20000" step="200" value="15000" oninput="updatePipa('pdb')">
+          </div>
+
+          <!-- Slider 2 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Pendapatan Neto Luar Negeri</span>
+                <button class="tip-btn" onclick="toggleTip('tip-neto')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-neto">-400</span>
+            </div>
+            <div class="tip-text" id="tip-neto">Selisih pendapatan WNI di luar negeri dikurangi WNA di Indonesia. Geser ke <strong>minus (-)</strong> jika keuntungan asing yang dibawa pulang lebih besar.</div>
+            <input type="range" id="s-neto" min="-1500" max="1500" step="50" value="-400" oninput="updatePipa('neto')">
+          </div>
+
+          <!-- Slider 3 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Penyusutan (Depresiasi)</span>
+                <button class="tip-btn" onclick="toggleTip('tip-dep')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-dep">600</span>
+            </div>
+            <div class="tip-text" id="tip-dep">Biaya ganti/perbaikan mesin pabrik, gedung, atau kendaraan yang aus dipakai produksi. Nilai ini selalu <strong>mengurangi</strong> PNB.</div>
+            <input type="range" id="s-dep" min="0" max="2000" step="50" value="600" oninput="updatePipa('dep')">
+          </div>
+
+          <!-- Slider 4 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Pajak Tidak Langsung</span>
+                <button class="tip-btn" onclick="toggleTip('tip-ptl')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-ptl">800</span>
+            </div>
+            <div class="tip-text" id="tip-ptl">Pajak yang dibebankan pada harga barang (contoh: PPN, cukai). Uang ini masuk kas negara sehingga <strong>mengurangi</strong> NNP.</div>
+            <input type="range" id="s-ptl" min="0" max="2000" step="50" value="800" oninput="updatePipa('ptl')">
+          </div>
+
+          <!-- Slider 5 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Subsidi Pemerintah</span>
+                <button class="tip-btn" onclick="toggleTip('tip-sub')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-sub">200</span>
+            </div>
+            <div class="tip-text" id="tip-sub">Bantuan pemerintah untuk menekan harga barang (contoh: subsidi BBM/pupuk). Nilai ini <strong>menambah</strong> pendapatan bersih (NNI).</div>
+            <input type="range" id="s-sub" min="0" max="1500" step="50" value="200" oninput="updatePipa('sub')">
+          </div>
+
+          <!-- Slider 6 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Laba Ditahan & Iuran Sosial</span>
+                <button class="tip-btn" onclick="toggleTip('tip-laba')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-laba">500</span>
+            </div>
+            <div class="tip-text" id="tip-laba">Bagian keuntungan perusahaan yang tidak dibagikan ke pemilik/pekerja plus potongan asuransi/jaminan sosial. Sifatnya <strong>mengurangi</strong> PI.</div>
+            <input type="range" id="s-laba" min="0" max="1500" step="50" value="500" oninput="updatePipa('laba')">
+          </div>
+
+          <!-- Slider 7 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Transfer Payment (Bansos/Pensiun)</span>
+                <button class="tip-btn" onclick="toggleTip('tip-tp')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-tp">300</span>
+            </div>
+            <div class="tip-text" id="tip-tp">Uang yang diberikan cuma-cuma ke masyarakat (contoh: bansos, beasiswa, uang pensiun). Sifatnya <strong>menambah</strong> PI.</div>
+            <input type="range" id="s-tp" min="0" max="1500" step="50" value="300" oninput="updatePipa('tp')">
+          </div>
+
+          <!-- Slider 8 -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <div class="label-with-tip">
+                <span>Pajak Langsung (PPh)</span>
+                <button class="tip-btn" onclick="toggleTip('tip-pl')" title="Klik untuk penjelasan">?</button>
+              </div>
+              <span class="slider-num" id="val-pl">400</span>
+            </div>
+            <div class="tip-text" id="tip-pl">Pajak penghasilan yang langsung dipotong dari pendapatan individu. Sifatnya <strong>mengurangi</strong> uang siap belanja (DI).</div>
+            <input type="range" id="s-pl" min="0" max="2000" step="50" value="400" oninput="updatePipa('pl')">
+          </div>
+
+          <!-- Kotak Analisis Pintar -->
+          <div class="analysis-box">
+            <h3>Analisis Pintar Otomatis</h3>
+            <p id="analysis-text">Pada kondisi awal, produksi dalam negeri sebesar Rp 15.000 T menghasilkan uang bersih siap belanja (DI) sebesar Rp 12.800 T. Coba geser salah satu slider di atas untuk melihat perubahan sebab-akibatnya!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAB 3 PENDEKATAN -->
+    <section id="tab-pendekatan" class="tab-panel">
+      <div class="card">
+        <h2>Laboratorium 3 Pendekatan Perhitungan</h2>
+        <p class="card-sub">Pilih salah satu pendekatan di bawah, lalu geser komponennya untuk melihat siapa penyumbang terbesar bagi PDB.</p>
+        <div class="mode-btns">
+          <button class="mode-btn active" onclick="setMode('pengeluaran', this)">Pendekatan Pengeluaran</button>
+          <button class="mode-btn" onclick="setMode('pendapatan', this)">Pendekatan Pendapatan</button>
+          <button class="mode-btn" onclick="setMode('produksi', this)">Pendekatan Produksi</button>
+        </div>
+
+        <div class="grid-2">
+          <div id="approach-sliders"></div>
+          <div>
+            <h3 style="font-size:1rem; margin-bottom:10px;">Grafik Komposisi (Triliun Rupiah)</h3>
+            <div id="approach-chart"></div>
+            <div class="total-badge">
+              <span>Total Pendapatan Nasional (Y)</span>
+              <span id="approach-total">Rp 0 T</span>
+            </div>
+            <div class="analysis-box">
+              <h3>Catatan Analisis</h3>
+              <p id="approach-analysis"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TANTANGAN MENTERI -->
+    <section id="tab-tantangan" class="tab-panel">
+      <div class="card">
+        <h2>Tantangan Menteri Ekonomi Mini</h2>
+        <p class="card-sub">Gunakan logika pendapatan nasional untuk mencapai target ekonomi negara di bawah ini!</p>
+        <div class="mode-btns">
+          <button class="mode-btn active" onclick="loadCase(0, this)">Kasus 1: Daya Beli Lemah</button>
+          <button class="mode-btn" onclick="loadCase(1, this)">Kasus 2: Banjir Barang Impor</button>
+        </div>
+        <div class="case-box">
+          <h3 id="case-title" style="color:var(--primary); margin-bottom:4px;"></h3>
+          <p id="case-desc" style="font-size:0.9rem; color:#334155;"></p>
+        </div>
+        <div id="case-controls"></div>
+        <button class="btn-primary" onclick="checkCase()" style="margin-top:8px;">Cek Kebijakan Saya</button>
+        <div id="case-status" class="status-box"></div>
+      </div>
+    </section>
+
+
+    <!-- TAB 5: KUIS DAN EVALUASI -->
+    <section id="tab-kuis" class="tab-panel">
+      <div class="card">
+        <h2>Kuis Pemahaman Pendapatan Nasional</h2>
+        <p class="card-sub">Jawab lima soal berikut. Setelah diperiksa, ECOLEARN akan menampilkan skor dan pembahasan setiap jawaban.</p>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <strong id="quiz-progress-label">0 dari 5 soal dijawab</strong>
+          <span id="quiz-best-label" style="color:var(--muted);font-size:.85rem;">Skor terbaik: 0/5</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quiz-progress"></div></div>
+        <div id="quiz-container"></div>
+        <button class="btn-primary" onclick="submitQuiz()">Periksa Jawaban</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Ulangi Kuis</button>
+        <div id="quiz-result" class="case-insight" style="display:none;"></div>
+      </div>
+    </section>
+
+
+    <!-- RUANG GURU: hanya ditampilkan setelah PIN guru diverifikasi -->
+    <section id="tab-guru" class="tab-panel teacher-hidden">
+      <div class="card" id="teacher-login-card">
+        <h2>Login Ruang Guru</h2>
+        <p class="card-sub">Masukkan PIN guru untuk membuka fitur pengelolaan bank soal.</p>
+        <div class="teacher-panel">
+          <label for="teacher-pin-input">PIN Guru</label>
+          <input id="teacher-pin-input" type="password" autocomplete="off" placeholder="Masukkan PIN guru" style="width:100%;max-width:360px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0;">
+          <div class="teacher-actions">
+            <button class="btn-primary" onclick="verifyTeacherLogin()">Masuk sebagai Guru</button>
+            <button class="btn-secondary" onclick="goToTab('tab-home')">Kembali</button>
+          </div>
+          <p id="teacher-login-error" style="color:#b91c1c;font-weight:600;margin-top:8px;"></p>
+        </div>
+      </div>
+      <div class="card teacher-hidden" id="teacher-management-card">
+        <h2>Ruang Guru — Kelola Bank Soal</h2>
+        <p class="card-sub">Guru dapat menambah, mengubah, dan menghapus pertanyaan kuis. Perubahan disimpan pada browser/perangkat ini.</p>
+        <div class="teacher-panel">
+          <strong>Mode pengelolaan soal aktif</strong>
+          <p style="font-size:.88rem;margin-top:5px;">Soal yang disimpan di sini akan langsung digunakan pada menu Kuis & Evaluasi.</p>
+          <div class="teacher-actions">
+            <button class="btn-primary" onclick="addTeacherQuestion()">+ Tambah Pertanyaan</button>
+            <button class="btn-secondary" onclick="saveTeacherQuestions()">Simpan Semua Perubahan</button>
+            <button class="btn-secondary" onclick="exportTeacherQuestions()">Ekspor Bank Soal</button>
+            <button class="btn-danger" onclick="teacherLogout()">Keluar dari Ruang Guru</button>
+          </div>
+        </div>
+        <div id="teacher-question-editor"></div>
+        <div class="case-insight" style="margin-top:14px;"><strong>Catatan:</strong> Simpan perubahan setelah selesai. Untuk memindahkan bank soal ke perangkat lain, gunakan tombol Ekspor Bank Soal lalu impor melalui fitur yang tersedia pada versi berikutnya.</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: STUDI KASUS -->
+    <section id="tab-kasus" class="tab-panel">
+      <div class="card">
+        <h2>Studi Kasus: Membaca Kondisi Ekonomi</h2>
+        <p class="card-sub">Gunakan konsep pendapatan nasional untuk menganalisis situasi sederhana. Simulasi ini bersifat ilustratif.</p>
+        <div class="case-box">
+          <h3 style="color:var(--primary);margin-bottom:6px;">Kasus: Ekspor dan Impor</h3>
+          <p style="font-size:.9rem;color:#334155;">Suatu negara memiliki konsumsi rumah tangga Rp6.000 triliun, investasi Rp2.000 triliun, dan belanja pemerintah Rp1.500 triliun. Atur nilai ekspor dan impor, lalu amati perubahan PDB melalui pendekatan pengeluaran.</p>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row"><strong>Konsumsi (C)</strong><span class="slider-num">Rp6.000 T</span></div>
+          <input type="range" min="3000" max="9000" step="100" value="6000" id="study-c" oninput="updateStudyCase()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row"><strong>Investasi (I)</strong><span class="slider-num">Rp2.000 T</span></div>
+          <input type="range" min="500" max="5000" step="100" value="2000" id="study-i" oninput="updateStudyCase()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row"><strong>Belanja Pemerintah (G)</strong><span class="slider-num">Rp1.500 T</span></div>
+          <input type="range" min="500" max="4000" step="100" value="1500" id="study-g" oninput="updateStudyCase()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row"><strong>Ekspor (X)</strong><span class="slider-num" id="study-x-label">Rp1.500 T</span></div>
+          <input type="range" min="0" max="5000" step="100" value="1500" id="study-x" oninput="updateStudyCase()">
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row"><strong>Impor (M)</strong><span class="slider-num" id="study-m-label">Rp1.000 T</span></div>
+          <input type="range" min="0" max="5000" step="100" value="1000" id="study-m" oninput="updateStudyCase()">
+        </div>
+        <div class="dashboard-grid">
+          <div class="dashboard-stat"><strong id="study-net">Rp500 T</strong><span>Ekspor neto (X − M)</span></div>
+          <div class="dashboard-stat"><strong id="study-gdp">Rp10.000 T</strong><span>PDB (C + I + G + X − M)</span></div>
+        </div>
+        <div id="study-analysis" class="case-insight">Ekspor neto positif menambah komponen pengeluaran domestik, sedangkan impor dikurangkan dalam rumus PDB.</div>
+        <button class="btn-secondary" onclick="resetStudyCase()">Reset Simulasi</button>
+      </div>
+      <div class="card">
+        <h2>Pertanyaan Refleksi</h2>
+        <p class="card-sub">Setelah mencoba simulasi, pikirkan pertanyaan berikut.</p>
+        <ol style="padding-left:20px;color:#334155;font-size:.9rem;line-height:1.8;">
+          <li>Mengapa impor dikurangkan dalam pendekatan pengeluaran?</li>
+          <li>Apakah kenaikan ekspor selalu berarti seluruh masyarakat langsung lebih sejahtera? Jelaskan.</li>
+          <li>Selain PDB, indikator apa yang perlu dilihat untuk memahami kesejahteraan masyarakat?</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      ECOLEARN &bull; Interactive Economics Learning Platform &bull; Modul Pendapatan Nasional
+    </footer>
+  </div>
+
+  <script>
+    // Navigasi & Panduan
+    function toggleGuide() {
+      const g = document.getElementById('guideBanner');
+      g.style.display = (g.style.display === 'none') ? 'block' : 'none';
+    }
+    function switchTab(id, btn) {
+      if (id === 'tab-guru') { openTeacherAccess(); return; }
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function goToTab(id) {
+      const btn = document.querySelector(`.tab-btn[onclick*="${id}"]`);
+      switchTab(id, btn);
+    }
+    function toggleTip(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+    }
+    function fmt(n) {
+      return n.toLocaleString('id-ID');
+    }
+
+    // Tab 2: Pipa Aliran
+    function resetPipa() {
+      document.getElementById('s-pdb').value = 15000;
+      document.getElementById('s-neto').value = -400;
+      document.getElementById('s-dep').value = 600;
+      document.getElementById('s-ptl').value = 800;
+      document.getElementById('s-sub').value = 200;
+      document.getElementById('s-laba').value = 500;
+      document.getElementById('s-tp').value = 300;
+      document.getElementById('s-pl').value = 400;
+      updatePipa('reset');
+    }
+
+    function updatePipa(changed) {
+      const pdb = +document.getElementById('s-pdb').value;
+      const neto = +document.getElementById('s-neto').value;
+      const dep = +document.getElementById('s-dep').value;
+      const ptl = +document.getElementById('s-ptl').value;
+      const sub = +document.getElementById('s-sub').value;
+      const laba = +document.getElementById('s-laba').value;
+      const tp = +document.getElementById('s-tp').value;
+      const pl = +document.getElementById('s-pl').value;
+
+      const pnb = pdb + neto;
+      const nnp = pnb - dep;
+      const nni = nnp - ptl + sub;
+      const pi = nni - laba + tp;
+      const di = pi - pl;
+
+      document.getElementById('val-pdb').textContent = fmt(pdb);
+      document.getElementById('val-neto').textContent = (neto >= 0 ? '+' : '') + fmt(neto);
+      document.getElementById('val-dep').textContent = fmt(dep);
+      document.getElementById('val-ptl').textContent = fmt(ptl);
+      document.getElementById('val-sub').textContent = fmt(sub);
+      document.getElementById('val-laba').textContent = fmt(laba);
+      document.getElementById('val-tp').textContent = fmt(tp);
+      document.getElementById('val-pl').textContent = fmt(pl);
+
+      document.getElementById('out-pdb').textContent = `Rp ${fmt(pdb)} T`;
+      document.getElementById('out-pnb').textContent = `Rp ${fmt(pnb)} T`;
+      document.getElementById('out-nnp').textContent = `Rp ${fmt(nnp)} T`;
+      document.getElementById('out-nni').textContent = `Rp ${fmt(nni)} T`;
+      document.getElementById('out-pi').textContent = `Rp ${fmt(pi)} T`;
+      document.getElementById('out-di').textContent = `Rp ${fmt(di)} T`;
+
+      const maxRef = Math.max(pdb, pnb, 1);
+      document.getElementById('bar-pdb').style.width = `${Math.max(2, (pdb / maxRef) * 100)}%`;
+      document.getElementById('bar-pnb').style.width = `${Math.max(2, (pnb / maxRef) * 100)}%`;
+      document.getElementById('bar-nnp').style.width = `${Math.max(2, (nnp / maxRef) * 100)}%`;
+      document.getElementById('bar-nni').style.width = `${Math.max(2, (nni / maxRef) * 100)}%`;
+      document.getElementById('bar-pi').style.width = `${Math.max(2, (pi / maxRef) * 100)}%`;
+      document.getElementById('bar-di').style.width = `${Math.max(2, (di / maxRef) * 100)}%`;
+
+      let msg = '';
+      if (changed === 'neto') {
+        msg = neto < 0
+          ? `Pendapatan Neto bernilai negatif (${fmt(neto)} T). Artinya lebih banyak keuntungan perusahaan/pekerja asing mengalir ke luar negeri, sehingga PNB (Rp ${fmt(pnb)} T) lebih kecil daripada PDB (Rp ${fmt(pdb)} T).`
+          : `Pendapatan Neto bernilai positif (+${fmt(neto)} T). Artinya penghasilan WNI di luar negeri mendominasi, sehingga PNB (Rp ${fmt(pnb)} T) lebih besar daripada PDB (Rp ${fmt(pdb)} T).`;
+      } else if (changed === 'dep') {
+        msg = `Penyusutan sebesar Rp ${fmt(dep)} T harus disisihkan untuk mengganti mesin/alat rusak. Karena itu, NNP langsung turun menjadi Rp ${fmt(nnp)} T.`;
+      } else if (changed === 'ptl' || changed === 'sub') {
+        msg = `Pajak Tidak Langsung (${fmt(ptl)} T) mengurangi pendapatan bersih, sedangkan Subsidi (${fmt(sub)} T) menambahnya. Hasilnya, NNI menjadi Rp ${fmt(nni)} T.`;
+      } else if (changed === 'laba' || changed === 'tp') {
+        msg = `Laba ditahan/iuran (${fmt(laba)} T) menahan uang di perusahaan, sedangkan Transfer Payment (${fmt(tp)} T) langsung menambah uang di tangan masyarakat (PI = Rp ${fmt(pi)} T).`;
+      } else if (changed === 'pl') {
+        msg = `Pajak Langsung/PPh sebesar Rp ${fmt(pl)} T dipotong dari pendapatan individu. Uang bersih siap belanja (DI) kini tersisa Rp ${fmt(di)} T.`;
+      } else {
+        msg = `Awalnya produksi di wilayah negara sebesar Rp ${fmt(pdb)} T. Setelah disaring melalui hak asing, penyusutan, pajak, subsidi, dan bansos, uang bersih yang siap dibelanjakan masyarakat (DI) tinggal Rp ${fmt(di)} T.`;
+      }
+      document.getElementById('analysis-text').textContent = msg;
+    }
+
+    // Tab 3: 3 Pendekatan
+    const approaches = {
+      pengeluaran: [
+        { id: 'c', name: 'Konsumsi Rumah Tangga (C)', tip: 'Belanja harian masyarakat (makan, pakaian, sewa rumah).', min: 1000, max: 10000, val: 6000 },
+        { id: 'i', name: 'Investasi Usaha (I)', tip: 'Pembelian mesin baru, gedung pabrik, atau modal usaha.', min: 500, max: 5000, val: 2500 },
+        { id: 'g', name: 'Belanja Pemerintah (G)', tip: 'Pengeluaran negara untuk jalan, sekolah, gaji pegawai.', min: 500, max: 4000, val: 1500 },
+        { id: 'x', name: 'Ekspor (X)', tip: 'Barang/jasa dalam negeri yang dijual ke luar negeri.', min: 0, max: 4000, val: 1800 },
+        { id: 'm', name: 'Impor (M) — Pengurang', tip: 'Barang/jasa luar negeri yang dibeli (mengurangi PDB).', min: 0, max: 4000, val: 1200, neg: true }
+      ],
+      pendapatan: [
+        { id: 'r', name: 'Sewa / Rent (r)', tip: 'Balas jasa atas penggunaan tanah atau bangunan.', min: 200, max: 3000, val: 1000 },
+        { id: 'w', name: 'Upah / Wage (w)', tip: 'Gaji atau upah yang diterima tenaga kerja.', min: 1000, max: 8000, val: 4800 },
+        { id: 'i', name: 'Bunga / Interest (i)', tip: 'Balas jasa atas modal yang dipinjamkan.', min: 200, max: 3000, val: 1200 },
+        { id: 'p', name: 'Laba / Profit (p)', tip: 'Keuntungan bersih yang diterima pengusaha.', min: 500, max: 5000, val: 2400 }
+      ],
+      produksi: [
+        { id: 'p1', name: 'Sektor Pertanian & Tambang', tip: 'Nilai tambah bahan mentah dari alam.', min: 500, max: 5000, val: 2200 },
+        { id: 'p2', name: 'Sektor Industri / Manufaktur', tip: 'Nilai tambah pengolahan bahan mentah jadi barang jadi.', min: 500, max: 6000, val: 3800 },
+        { id: 'p3', name: 'Sektor Jasa & Perdagangan', tip: 'Nilai tambah layanan, toko, pendidikan, dan transportasi.', min: 500, max: 6000, val: 3400 }
+      ]
+    };
+    let currentMode = 'pengeluaran';
+
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll('#tab-pendekatan .mode-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderApproach();
+    }
+
+    function renderApproach() {
+      const items = approaches[currentMode];
+      const sBox = document.getElementById('approach-sliders');
+      sBox.innerHTML = items.map(it => `
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <div class="label-with-tip">
+              <span>${it.name}</span>
+              <button class="tip-btn" onclick="toggleTip('atip-${it.id}')">?</button>
+            </div>
+            <span class="slider-num" id="aval-${it.id}">${it.neg ? '-' : ''}${fmt(it.val)}</span>
+          </div>
+          <div class="tip-text" id="atip-${it.id}">${it.tip}</div>
+          <input type="range" min="${it.min}" max="${it.max}" step="100" value="${it.val}"
+            oninput="updateApproachVal('${it.id}', this.value)">
+        </div>
+      `).join('');
+      updateApproachChart();
+    }
+
+    function updateApproachVal(id, val) {
+      const it = approaches[currentMode].find(x => x.id === id);
+      it.val = +val;
+      document.getElementById(`aval-${id}`).textContent = (it.neg ? '-' : '') + fmt(it.val);
+      updateApproachChart();
+    }
+
+    function updateApproachChart() {
+      const items = approaches[currentMode];
+      let total = 0;
+      let maxVal = 1;
+      let topItem = items[0];
+      items.forEach(it => {
+        total += it.neg ? -it.val : it.val;
+        if (it.val > maxVal) maxVal = it.val;
+        if (!it.neg && it.val >= topItem.val) topItem = it;
+      });
+      document.getElementById('approach-chart').innerHTML = items.map(it => `
+        <div class="chart-row">
+          <div class="chart-label">
+            <span>${it.name}</span>
+            <span>${it.neg ? '-' : ''}${fmt(it.val)} T</span>
+          </div>
+          <div class="chart-track">
+            <div class="chart-bar" style="width:${(it.val / maxVal) * 100}%; background:${it.neg ? '#dc2626' : '#2563eb'};"></div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('approach-total').textContent = `Rp ${fmt(total)} T`;
+      document.getElementById('approach-analysis').textContent =
+        `Komponen penyumbang terbesar saat ini adalah ${topItem.name} (${fmt(topItem.val)} T). Total Pendapatan Nasional (Y) = Rp ${fmt(total)} T.`;
+    }
+
+    // Tab 4: Tantangan Menteri
+    const cases = [
+      {
+        title: 'Kasus 1: Daya Beli Masyarakat Lemah',
+        desc: 'Saat ini Pendapatan Perseorangan (PI) negara adalah Rp 10.000 T, namun Pajak Langsung terlalu tinggi (Rp 1.800 T) dan Bansos/Transfer Payment hanya Rp 200 T. Tugasmu: buat uang siap belanja (DI) minimal mencapai Rp 9.200 T!',
+        check: (v) => {
+          const di = 10000 + (v.tp - 200) - v.pl;
+          return {
+            ok: di >= 9200,
+            msg: di >= 9200
+              ? `Berhasil! Dengan Pajak Langsung ${fmt(v.pl)} T dan Transfer Payment ${fmt(v.tp)} T, DI naik menjadi Rp ${fmt(di)} T (target Rp 9.200 T tercapai). Daya beli masyarakat pulih!`
+              : `Belum tercapai. Saat ini DI baru Rp ${fmt(di)} T (masih kurang dari Rp 9.200 T). Coba turunkan Pajak Langsung atau naikkan Transfer Payment.`
+          };
+        },
+        controls: [
+          { id: 'pl', name: 'Pajak Langsung (PPh)', min: 200, max: 2000, val: 1800 },
+          { id: 'tp', name: 'Transfer Payment (Bansos)', min: 0, max: 1500, val: 200 }
+        ]
+      },
+      {
+        title: 'Kasus 2: Banjir Barang Impor',
+        desc: 'Konsumsi (C) = 6.000 T, Investasi (I) = 2.000 T, Belanja Pemerintah (G) = 1.500 T. Namun Impor (M) terlalu besar sehingga Ekspor Neto negatif. Tugasmu: buat total PDB (Y) minimal mencapai Rp 10.000 T!',
+        check: (v) => {
+          const y = 9500 + (v.x - v.m);
+          return {
+            ok: y >= 10000,
+            msg: y >= 10000
+              ? `Berhasil! Ekspor Neto menjadi positif (+${fmt(v.x - v.m)} T), sehingga PDB meningkat menjadi Rp ${fmt(y)} T!`
+              : `Belum tercapai. Saat ini PDB baru Rp ${fmt(y)} T. Coba tingkatkan Ekspor (X) atau kurangi Impor (M) agar selisih (X - M) minimal +500 T.`
+          };
+        },
+        controls: [
+          { id: 'x', name: 'Ekspor (X)', min: 500, max: 3500, val: 1000 },
+          { id: 'm', name: 'Impor (M)', min: 500, max: 3500, val: 1800 }
+        ]
+      }
+    ];
+    let currentCase = 0;
+
+    function loadCase(idx, btn) {
+      currentCase = idx;
+      document.querySelectorAll('#tab-tantangan .mode-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const c = cases[idx];
+      document.getElementById('case-title').textContent = c.title;
+      document.getElementById('case-desc').textContent = c.desc;
+      document.getElementById('case-status').className = 'status-box';
+      document.getElementById('case-controls').innerHTML = c.controls.map(ct => `
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <strong>${ct.name}</strong>
+            <span class="slider-num" id="cval-${ct.id}">${fmt(ct.val)}</span>
+          </div>
+          <input type="range" id="cs-${ct.id}" min="${ct.min}" max="${ct.max}" step="100" value="${ct.val}"
+            oninput="document.getElementById('cval-${ct.id}').textContent = fmt(+this.value)">
+        </div>
+      `).join('');
+    }
+
+    function checkCase() {
+      const c = cases[currentCase];
+      const vals = {};
+      c.controls.forEach(ct => vals[ct.id] = +document.getElementById(`cs-${ct.id}`).value);
+      const res = c.check(vals);
+      const box = document.getElementById('case-status');
+      box.className = 'status-box ' + (res.ok ? 'ok' : 'no');
+      box.textContent = res.msg;
+    }
+
+
+    // BANK SOAL: guru dapat mengubahnya melalui Ruang Guru.
+    const defaultQuizQuestions = [
+      {q:'Apa yang menjadi dasar penghitungan Produk Domestik Bruto (PDB)?',a:['Produksi warga negara di seluruh dunia','Produksi barang dan jasa di dalam wilayah suatu negara','Pendapatan yang diterima pemerintah saja','Jumlah uang yang beredar'],correct:1,why:'PDB mengukur nilai produksi barang dan jasa di dalam wilayah suatu negara, tanpa melihat kewarganegaraan produsennya.'},
+      {q:'Rumus sederhana untuk menghitung PNB adalah ...',a:['PDB − penyusutan','PDB + pendapatan neto luar negeri','NNP − pajak langsung','PI − transfer payment'],correct:1,why:'PNB diperoleh dari PDB ditambah pendapatan neto faktor produksi dari luar negeri.'},
+      {q:'Mengapa penyusutan dikurangkan saat menghitung NNP?',a:['Untuk menghitung kerusakan atau keausan modal produksi','Untuk menambah pajak negara','Untuk menghitung impor','Untuk mengurangi jumlah tenaga kerja'],correct:0,why:'Penyusutan mencerminkan berkurangnya nilai barang modal karena pemakaian atau keusangan.'},
+      {q:'Dalam pendekatan pengeluaran, komponen impor (M) memiliki tanda ...',a:['Ditambahkan','Dikalikan','Dikurangkan','Tidak dihitung'],correct:2,why:'Rumus pengeluaran adalah C + I + G + (X − M). Impor dikurangkan agar produksi luar negeri tidak dihitung sebagai produksi domestik.'},
+      {q:'Pendapatan disposabel (DI) adalah ...',a:['Pendapatan setelah dikurangi pajak langsung','Seluruh pendapatan perusahaan sebelum pajak','Nilai ekspor dikurangi impor','Pendapatan pemerintah dari pajak'],correct:0,why:'DI merupakan pendapatan yang siap digunakan rumah tangga setelah dikurangi pajak langsung dari PI.'}
+    ];
+    let quizQuestions = loadQuizQuestions();
+    let quizSubmitted = false;
+    let teacherUnlocked = false;
+
+    function loadQuizQuestions() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ecolearnQuizQuestions') || 'null');
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch(e) {}
+      return JSON.parse(JSON.stringify(defaultQuizQuestions));
+    }
+    function getQuizStats() {
+      try { return JSON.parse(localStorage.getItem('ecolearnQuizStats') || '{"best":0,"attempts":0}'); }
+      catch(e) { return {best:0,attempts:0}; }
+    }
+    function saveQuizStats(stats) {
+      try { localStorage.setItem('ecolearnQuizStats', JSON.stringify(stats)); } catch(e) {}
+    }
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function renderQuiz() {
+      const host = document.getElementById('quiz-container');
+      if (!host) return;
+      host.innerHTML = quizQuestions.map((q,i) => `
+        <div class="quiz-question" id="quiz-q-${i}">
+          <h3>${i+1}. ${escapeHTML(q.q)}</h3>
+          ${q.a.map((a,j)=>`<label class="quiz-option"><input type="radio" name="quiz-${i}" value="${j}" onchange="updateQuizProgress()"> <span>${escapeHTML(a)}</span></label>`).join('')}
+          <div class="quiz-feedback" id="quiz-feedback-${i}"></div>
+        </div>`).join('');
+      updateQuizProgress();
+      const stats=getQuizStats();
+      document.getElementById('quiz-best-label').textContent=`Skor terbaik: ${stats.best}/${quizQuestions.length}`;
+    }
+    function updateQuizProgress() {
+      const answered=quizQuestions.filter((q,i)=>document.querySelector(`input[name="quiz-${i}"]:checked`)).length;
+      document.getElementById('quiz-progress-label').textContent=`${answered} dari ${quizQuestions.length} soal dijawab`;
+      document.getElementById('quiz-progress').style.width=`${quizQuestions.length ? answered/quizQuestions.length*100 : 0}%`;
+    }
+    function submitQuiz() {
+      if (quizSubmitted) return;
+      if (!quizQuestions.length) { alert('Belum ada pertanyaan kuis.'); return; }
+      const answers=quizQuestions.map((q,i)=>document.querySelector(`input[name="quiz-${i}"]:checked`));
+      if (answers.some(a=>!a)) { alert('Silakan jawab semua soal terlebih dahulu.'); return; }
+      let score=0;
+      quizQuestions.forEach((q,i)=>{
+        const selected=+answers[i].value;
+        const good=selected===Number(q.correct);
+        if(good) score++;
+        const fb=document.getElementById(`quiz-feedback-${i}`);
+        fb.className=`quiz-feedback show ${good?'correct':'incorrect'}`;
+        fb.textContent=`${good?'Benar.':'Belum tepat.'} ${q.why}`;
+      });
+      quizSubmitted=true;
+      const stats=getQuizStats();
+      stats.attempts++;
+      stats.best=Math.max(stats.best,score);
+      saveQuizStats(stats);
+      const result=document.getElementById('quiz-result');
+      result.style.display='block';
+      result.innerHTML=`<strong>Hasil: ${score}/${quizQuestions.length} (${Math.round(score/quizQuestions.length*100)}%)</strong><br>${score===quizQuestions.length?'Sangat baik! Kamu sudah menguasai konsep dasar.':score>=Math.ceil(quizQuestions.length*.6)?'Cukup baik. Pelajari kembali pembahasan soal yang belum tepat.':'Jangan menyerah. Baca kembali materi, lalu coba lagi.'}`;
+      document.getElementById('quiz-best-label').textContent=`Skor terbaik: ${stats.best}/${quizQuestions.length}`;
+      updateHomeStats();
+    }
+    function resetQuiz() {
+      quizSubmitted=false;
+      document.getElementById('quiz-result').style.display='none';
+      renderQuiz();
+    }
+    function updateHomeStats() {
+      const stats=getQuizStats();
+      document.getElementById('home-best-score').textContent=`${stats.best}/${quizQuestions.length}`;
+      document.getElementById('home-quiz-attempts').textContent=stats.attempts;
+    }
+
+    // Akses guru: login ditampilkan di halaman, bukan melalui pop-up browser.
+    // Ganti PIN ini sebelum file digunakan di lingkungan kelas.
+    const TEACHER_PIN = 'ECO2026';
+    function openTeacherAccess() {
+      document.getElementById('tab-guru').classList.remove('teacher-hidden');
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      document.getElementById('tab-guru').classList.add('active');
+      document.getElementById('teacher-access-btn').classList.add('active');
+      if (teacherUnlocked) {
+        document.getElementById('teacher-login-card').classList.add('teacher-hidden');
+        document.getElementById('teacher-management-card').classList.remove('teacher-hidden');
+        renderTeacherEditor();
+      } else {
+        document.getElementById('teacher-login-card').classList.remove('teacher-hidden');
+        document.getElementById('teacher-management-card').classList.add('teacher-hidden');
+        document.getElementById('teacher-pin-input').value = '';
+        document.getElementById('teacher-login-error').textContent = '';
+      }
+    }
+    function verifyTeacherLogin() {
+      const pin = document.getElementById('teacher-pin-input').value;
+      if (pin === TEACHER_PIN) {
+        teacherUnlocked = true;
+        document.getElementById('teacher-login-card').classList.add('teacher-hidden');
+        document.getElementById('teacher-management-card').classList.remove('teacher-hidden');
+        renderTeacherEditor();
+      } else {
+        document.getElementById('teacher-login-error').textContent = 'PIN salah. Silakan periksa kembali.';
+        document.getElementById('teacher-pin-input').focus();
+      }
+    }
+    function showTeacherPanel() {
+      openTeacherAccess();
+    }
+    function teacherLogout() {
+      teacherUnlocked = false;
+      document.getElementById('teacher-management-card').classList.add('teacher-hidden');
+      document.getElementById('teacher-login-card').classList.remove('teacher-hidden');
+      goToTab('tab-home');
+    }
+
+    function renderTeacherEditor() {
+      if (!teacherUnlocked) return;
+      const host=document.getElementById('teacher-question-editor');
+      host.innerHTML=quizQuestions.map((q,i)=>`
+        <div class="teacher-question" data-question="${i}">
+          <h3>Pertanyaan ${i+1}</h3>
+          <label>Pertanyaan</label>
+          <textarea id="tq-${i}">${escapeHTML(q.q)}</textarea>
+          <div class="teacher-grid">
+            ${q.a.map((a,j)=>`<div><label>Opsi ${String.fromCharCode(65+j)}</label><input id="tq-${i}-a-${j}" value="${escapeHTML(a)}"></div>`).join('')}
+          </div>
+          <div class="teacher-grid">
+            <div><label>Jawaban benar</label><select id="tq-${i}-correct" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;">${q.a.map((a,j)=>`<option value="${j}" ${Number(q.correct)===j?'selected':''}>${String.fromCharCode(65+j)} — ${escapeHTML(a)}</option>`).join('')}</select></div>
+            <div><label>Pembahasan</label><textarea id="tq-${i}-why">${escapeHTML(q.why)}</textarea></div>
+          </div>
+          <div class="teacher-actions"><button class="btn-danger" onclick="deleteTeacherQuestion(${i})">Hapus Pertanyaan</button></div>
+        </div>`).join('');
+    }
+    function collectTeacherQuestions() {
+      return quizQuestions.map((q,i)=>({
+        q:document.getElementById(`tq-${i}`).value.trim(),
+        a:q.a.map((_,j)=>document.getElementById(`tq-${i}-a-${j}`).value.trim()),
+        correct:Number(document.getElementById(`tq-${i}-correct`).value),
+        why:document.getElementById(`tq-${i}-why`).value.trim()
+      }));
+    }
+    function saveTeacherQuestions() {
+      if (!teacherUnlocked) return;
+      const updated=collectTeacherQuestions();
+      if (updated.some(q=>!q.q || q.a.length!==4 || q.a.some(a=>!a) || !q.why)) {
+        alert('Lengkapi pertanyaan, empat opsi jawaban, dan pembahasan sebelum menyimpan.');
+        return;
+      }
+      quizQuestions=updated;
+      localStorage.setItem('ecolearnQuizQuestions',JSON.stringify(quizQuestions));
+      quizSubmitted=false;
+      renderQuiz();
+      updateHomeStats();
+      alert('Bank soal berhasil disimpan dan sudah diterapkan pada menu kuis.');
+      renderTeacherEditor();
+    }
+    function addTeacherQuestion() {
+      if (!teacherUnlocked) return;
+      // Ambil perubahan yang sedang dikerjakan sebelum menambah soal.
+      quizQuestions=collectTeacherQuestions();
+      quizQuestions.push({q:'Tuliskan pertanyaan baru di sini.',a:['Pilihan A','Pilihan B','Pilihan C','Pilihan D'],correct:0,why:'Tuliskan pembahasan jawaban di sini.'});
+      renderTeacherEditor();
+    }
+    function deleteTeacherQuestion(index) {
+      if (!teacherUnlocked) return;
+      if (quizQuestions.length<=1) { alert('Bank soal minimal harus memiliki satu pertanyaan.'); return; }
+      quizQuestions=collectTeacherQuestions();
+      quizQuestions.splice(index,1);
+      renderTeacherEditor();
+    }
+    function exportTeacherQuestions() {
+      if (!teacherUnlocked) return;
+      const data=JSON.stringify(collectTeacherQuestions(),null,2);
+      const blob=new Blob([data],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a'); a.href=url; a.download='ecolearn-bank-soal.json'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Studi kasus pendekatan pengeluaran: seluruh nilai dalam triliun rupiah.
+    function updateStudyCase() {
+      const c=+document.getElementById('study-c').value;
+      const i=+document.getElementById('study-i').value;
+      const g=+document.getElementById('study-g').value;
+      const x=+document.getElementById('study-x').value;
+      const m=+document.getElementById('study-m').value;
+      const net=x-m, y=c+i+g+net;
+      document.getElementById('study-x-label').textContent=`Rp${fmt(x)} T`;
+      document.getElementById('study-m-label').textContent=`Rp${fmt(m)} T`;
+      document.getElementById('study-net').textContent=`Rp${fmt(net)} T`;
+      document.getElementById('study-gdp').textContent=`Rp${fmt(y)} T`;
+      let msg = net>0
+        ? `Ekspor neto positif sebesar Rp${fmt(net)} T. Dalam simulasi ini, ekspor lebih besar daripada impor sehingga (X − M) menambah nilai PDB.`
+        : net<0
+        ? `Ekspor neto negatif sebesar Rp${fmt(net)} T. Impor lebih besar daripada ekspor sehingga (X − M) mengurangi nilai PDB dalam perhitungan ini.`
+        : `Ekspor sama dengan impor. Ekspor neto bernilai nol sehingga komponen (X − M) tidak menambah atau mengurangi PDB.`;
+      document.getElementById('study-analysis').textContent=`${msg} PDB saat ini dihitung sebesar Rp${fmt(y)} triliun. Ini simulasi hubungan komponen, bukan prediksi ekonomi nyata.`;
+    }
+    function resetStudyCase() {
+      [['study-c',6000],['study-i',2000],['study-g',1500],['study-x',1500],['study-m',1000]].forEach(([id,v])=>document.getElementById(id).value=v);
+      updateStudyCase();
+    }
+
+    // Inisialisasi
+    renderQuiz();
+    const teacherPinField = document.getElementById('teacher-pin-input');
+    if (teacherPinField) teacherPinField.addEventListener('keydown', e => { if (e.key === 'Enter') verifyTeacherLogin(); });
+    updateHomeStats();
+    updateStudyCase();
+    updatePipa('init');
+    renderApproach();
+    loadCase(0, document.querySelector('#tab-tantangan .mode-btn'));
+  </script>
+</body>
+</html>
